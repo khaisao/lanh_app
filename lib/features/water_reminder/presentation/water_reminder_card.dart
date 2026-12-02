@@ -73,7 +73,7 @@ class _WaterReminderCardState extends ConsumerState<WaterReminderCard> {
                   const AppGradientIconWell(
                     icon: 'ph-drop-fill',
                     gradient: AppMenu.wellWater,
-                    color: AppColors.waterIcon,
+                    color: AppColors.water,
                     size: AppMenu.wellLarge,
                     iconSize: AppSizes.iconLg,
                     edge: AppMenu.wellWaterEdge,

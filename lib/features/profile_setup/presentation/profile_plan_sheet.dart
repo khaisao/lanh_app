@@ -311,25 +311,21 @@ class _CelebratingMascotState extends State<_CelebratingMascot>
               ),
               child: const AppMascot(size: AppSizes.planMascot),
             ),
-            Positioned(
-              top: -4,
-              left: 4,
-              child: spark(16, AppColors.chartGold, 0),
-            ),
+            Positioned(top: -4, left: 4, child: spark(16, AppColors.accent, 0)),
             Positioned(
               top: 0,
               right: -8,
-              child: spark(12, AppColors.chartPeach, 0.4),
+              child: spark(12, AppColors.meterFillEnd, 0.4),
             ),
             Positioned(
               bottom: 8,
               left: -12,
-              child: spark(10, AppColors.chartPeach, 0.7),
+              child: spark(10, AppColors.accent, 0.7),
             ),
             Positioned(
               bottom: -4,
               right: 0,
-              child: spark(14, AppColors.chartGold, 0.2),
+              child: spark(14, AppColors.meterFillEnd, 0.2),
             ),
           ],
         ),
@@ -387,7 +383,7 @@ class _BudgetCard extends StatelessWidget {
                       const AppIcon.asset(
                         'ph-bowl-food',
                         size: AppSizes.iconXs,
-                        color: AppColors.accentForeground,
+                        color: AppColors.energy,
                       ),
                       Flexible(
                         child: Text(
@@ -475,7 +471,7 @@ class _BudgetCard extends StatelessWidget {
                     kind == ProfilePlanKind.lose
                         ? strings.planCut(format.format(delta))
                         : strings.planAdd(format.format(delta)),
-                    style: label.copyWith(color: AppColors.accentForeground),
+                    style: label.copyWith(color: AppColors.energy),
                   ),
                 ],
               ),
@@ -553,7 +549,7 @@ class _EnergyBar extends StatelessWidget {
             else
               ColoredBox(
                 color: kind == ProfilePlanKind.gain
-                    ? AppColors.chartGold.withValues(alpha: 0.4)
+                    ? AppColors.energyTint
                     : AppColors.muted,
               ),
             TweenAnimationBuilder<double>(
@@ -580,16 +576,13 @@ class _EnergyBar extends StatelessWidget {
   );
 }
 
-/// `bg-chart-4/30` with 45° accent stripes (3 px on, 4 px off).
+/// The deficit: energy tint with 45° accent stripes (3 px on, 4 px off).
 class _StripePainter extends CustomPainter {
   const _StripePainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()..color = AppColors.chartPeach.withValues(alpha: 0.3),
-    );
+    canvas.drawRect(Offset.zero & size, Paint()..color = AppColors.energyTint);
     final stripe = Paint()
       ..color = AppColors.accent
       ..strokeWidth = 3;
@@ -672,11 +665,11 @@ class _Tiles extends StatelessWidget {
       ActivityLevel.heavy => strings.profileActivityShortHeavy,
       ActivityLevel.variable => strings.profileActivityShortVariable,
     };
-    // Meaning colors (Sleek, 25/11): the goal and its weight are green,
-    // pace and activity burn energy (orange), the date is sunny yellow.
+    // Meaning tones: the goal and its weight are green, pace and activity
+    // burn energy, the date is time (info).
     const goalTone = (AppColors.secondary, AppColors.primary);
     const energyTone = (AppColors.energyTint, AppColors.energy);
-    const dateTone = (AppColors.sunnyTint, AppColors.sunny);
+    const dateTone = (AppColors.infoTint, AppColors.info);
     final tiles = <(String, (Color, Color), String, String)>[
       ...switch (summary.kind) {
         ProfilePlanKind.lose || ProfilePlanKind.gain => [

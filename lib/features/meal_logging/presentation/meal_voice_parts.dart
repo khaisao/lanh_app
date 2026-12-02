@@ -79,7 +79,7 @@ class _VoiceGlow extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [
                   AppColors.secondary,
-                  AppColors.chartBlue.withValues(alpha: 0.2),
+                  AppColors.mist.withValues(alpha: 0.2),
                   AppColors.background.withValues(alpha: 0),
                 ],
               ),
@@ -95,7 +95,7 @@ class _VoiceGlow extends StatelessWidget {
           top: AppSizes.readableWidth,
           right: -AppSpacing.xxl * 2,
           child: _glow(
-            AppColors.chartBlue.withValues(alpha: 0.4),
+            AppColors.mist.withValues(alpha: 0.4),
             AppSizes.readableWidth,
           ),
         ),

@@ -56,7 +56,7 @@ class MenuScreen extends ConsumerWidget {
                 subtitle: strings.menuHelpSubtitle,
                 icon: 'ph-chat-circle-dots',
                 well: AppMenu.wellHelp,
-                iconColor: AppColors.accentForeground,
+                iconColor: AppColors.info,
               ),
             ],
           ),

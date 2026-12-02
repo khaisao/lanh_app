@@ -148,8 +148,8 @@ class ReviewVerdictCard extends StatelessWidget {
       ),
       ReviewVerdict.offTrack => (
         'ph-info',
-        AppColors.accent,
-        AppColors.accentForeground,
+        AppColors.warningTint,
+        AppColors.warning,
         strings.reviewOffTrack,
       ),
       ReviewVerdict.unknown => (
@@ -227,8 +227,8 @@ class ReviewStatGrid extends StatelessWidget {
       _StatTile(
         key: const Key('review-stat-kcal'),
         icon: 'ph-fire',
-        background: overAverage ? AppColors.accent : AppColors.energyTint,
-        foreground: overAverage ? AppColors.accentForeground : AppColors.energy,
+        background: overAverage ? AppColors.overPlanTint : AppColors.energyTint,
+        foreground: overAverage ? AppColors.overPlan : AppColors.energy,
         label: strings.reviewKcal,
         value: kcal == null ? strings.reviewNoData : whole.format(kcal),
         unit: kcal == null ? null : 'kcal',
@@ -250,7 +250,7 @@ class ReviewStatGrid extends StatelessWidget {
         key: const Key('review-stat-water'),
         icon: 'ph-drop',
         background: AppColors.waterTint,
-        foreground: AppColors.waterDeep,
+        foreground: AppColors.water,
         label: strings.reviewWater,
         value: water == null ? strings.reviewNoData : tenth.format(water),
         unit: water == null ? null : strings.reviewGlasses,
@@ -354,7 +354,7 @@ class _StatTile extends StatelessWidget {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: i < row.filled
-                              ? AppColors.waterDeep
+                              ? AppColors.waterFill
                               : AppColors.border,
                         ),
                         child: const SizedBox.square(
@@ -406,7 +406,7 @@ class _PlanMeter extends StatelessWidget {
             Expanded(
               flex: ((1 - within) * 1000).round().clamp(0, 1000),
               child: ColoredBox(
-                color: ratio > 1 ? AppColors.accent : AppColors.muted,
+                color: ratio > 1 ? AppColors.overPlanFill : AppColors.muted,
               ),
             ),
           ],

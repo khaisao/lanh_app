@@ -79,7 +79,7 @@ class _WaterCardState extends State<WaterCard> {
                 child: AppIcon.asset(
                   'ph-drop-fill',
                   size: AppSizes.iconSm,
-                  color: AppColors.waterDeep,
+                  color: AppColors.water,
                 ),
               ),
               Expanded(

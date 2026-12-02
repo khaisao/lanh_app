@@ -149,15 +149,15 @@ class TodayEnergyHeader extends StatelessWidget {
     required this.label,
     this.icon,
     this.estimated = false,
-    this.warning = false,
+    this.error = false,
   });
 
   final String label;
   final String? icon;
   final bool estimated;
 
-  /// Uses the warm accent well (read errors).
-  final bool warning;
+  /// Uses the danger well and icon (read errors).
+  final bool error;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -170,7 +170,7 @@ class TodayEnergyHeader extends StatelessWidget {
             child: DecoratedBox(
               decoration: ShapeDecoration(
                 gradient: AppGradients.well(
-                  warning ? AppColors.accent : AppColors.secondary,
+                  error ? AppColors.dangerTint : AppColors.secondary,
                 ),
                 shape: const AppSquircleBorder(
                   radius: AppRadii.glassInner,
@@ -181,9 +181,7 @@ class TodayEnergyHeader extends StatelessWidget {
                 child: AppIcon.asset(
                   name,
                   size: AppSizes.iconMd,
-                  color: warning
-                      ? AppColors.accentForeground
-                      : AppColors.primary,
+                  color: error ? AppColors.destructive : AppColors.primary,
                 ),
               ),
             ),
@@ -284,7 +282,7 @@ class TodayEnergyMeter extends StatelessWidget {
                           bottom: 0,
                           child: const DecoratedBox(
                             decoration: BoxDecoration(
-                              color: AppColors.accent,
+                              color: AppColors.overPlanFill,
                               borderRadius: BorderRadius.horizontal(
                                 right: Radius.circular(AppRadii.pill),
                               ),
@@ -412,7 +410,7 @@ class _StatusRow extends StatelessWidget {
     final (icon, background, foreground) = state.isDone
         ? ('ph-check-bold', AppColors.primary, AppColors.primaryForeground)
         : state.isOver
-        ? ('ph-info-bold', AppColors.accent, AppColors.accentForeground)
+        ? ('ph-info-bold', AppColors.overPlanTint, AppColors.overPlan)
         : state == TodayEnergyState.loseWithin
         ? ('ph-check-bold', AppColors.secondary, AppColors.primary)
         : ('ph-target', AppColors.secondary, AppColors.primary);

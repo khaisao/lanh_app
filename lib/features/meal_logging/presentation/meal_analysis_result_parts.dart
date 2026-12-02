@@ -37,15 +37,15 @@ class _MealNumberFormat {
       : '${calories(value)} ${strings.mealReviewKcal}';
 }
 
-/// Protein, carbohydrate and fat colors from the export's chart tokens.
+/// Protein, carbohydrate and fat, each with its fixed macro tone.
 enum _Macro {
-  protein(AppColors.chartGold, 'ph-egg-fill'),
-  carbs(AppColors.chartPeach, 'ph-grains-fill'),
-  fat(AppColors.chartBlue, 'ph-drop-half-fill');
+  protein(AppTones.protein, 'ph-egg-fill'),
+  carbs(AppTones.carbs, 'ph-grains-fill'),
+  fat(AppTones.fat, 'ph-drop-half-fill');
 
-  const _Macro(this.color, this.icon);
+  const _Macro(this.tone, this.icon);
 
-  final Color color;
+  final AppTone tone;
   final String icon;
 
   String label(AppLocalizations strings, {bool short = false}) =>
@@ -288,7 +288,7 @@ class _NutrientsCard extends StatelessWidget {
                             if ((totals[macro] ?? 0) > 0)
                               Expanded(
                                 flex: (totals[macro]! / known * 1000).round(),
-                                child: ColoredBox(color: macro.color),
+                                child: ColoredBox(color: macro.tone.fill),
                               ),
                         ],
                       ),
@@ -355,14 +355,14 @@ class _MacroTile extends StatelessWidget {
                   width: AppSizes.avatar,
                   height: AppSizes.avatar,
                   decoration: BoxDecoration(
-                    color: macro.color.withValues(alpha: 0.3),
+                    color: macro.tone.tint,
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
                   child: AppIcon.asset(
                     macro.icon,
                     size: AppSizes.iconMd,
-                    color: AppColors.foreground,
+                    color: macro.tone.strong,
                   ),
                 ),
               ),
@@ -530,7 +530,7 @@ class _ItemCard extends StatelessWidget {
               children: [
                 for (final macro in _Macro.values)
                   _MacroChip(
-                    color: macro.color,
+                    tone: macro.tone,
                     text: strings.mealReviewMacroChip(
                       macro.label(strings, short: true),
                       format.grams(
@@ -550,17 +550,14 @@ class _ItemCard extends StatelessWidget {
 }
 
 class _MacroChip extends StatelessWidget {
-  const _MacroChip({required this.color, required this.text});
+  const _MacroChip({required this.tone, required this.text});
 
-  final Color color;
+  final AppTone tone;
   final String text;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: ShapeDecoration(
-      color: color.withValues(alpha: 0.25),
-      shape: const StadiumBorder(),
-    ),
+    decoration: ShapeDecoration(color: tone.tint, shape: const StadiumBorder()),
     child: Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.denseGap,
@@ -569,7 +566,7 @@ class _MacroChip extends StatelessWidget {
       child: Text(
         text,
         style: AppTypography.micro.copyWith(
-          color: AppColors.foreground,
+          color: tone.strong,
           fontWeight: FontWeight.w600,
           fontFeatures: const [FontFeature.tabularFigures()],
         ),

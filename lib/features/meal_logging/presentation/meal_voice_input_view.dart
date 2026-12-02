@@ -550,7 +550,7 @@ class _RecordingDot extends StatelessWidget {
       width: AppSizes.voiceRecordDot,
       height: AppSizes.voiceRecordDot,
       decoration: const BoxDecoration(
-        color: AppColors.destructive,
+        color: AppColors.recording,
         shape: BoxShape.circle,
       ),
     );

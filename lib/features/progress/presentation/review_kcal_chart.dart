@@ -104,7 +104,7 @@ class ReviewKcalChart extends StatelessWidget {
                           style: AppTypography.micro.copyWith(
                             fontWeight: FontWeight.w700,
                             color: review.isOver(review.kcal[i])
-                                ? AppColors.accentForeground
+                                ? AppColors.overPlan
                                 : review.kcal[i] == null
                                 ? AppColors.mutedForeground
                                 : AppColors.foreground,
@@ -123,8 +123,8 @@ class ReviewKcalChart extends StatelessWidget {
               children: [
                 const AppGradientIconWell(
                   icon: 'ph-info',
-                  gradient: [AppColors.accent, AppColors.card],
-                  color: AppColors.accentForeground,
+                  gradient: [AppColors.overPlanTint, AppColors.card],
+                  color: AppColors.overPlan,
                   size: AppSizes.iconTile,
                   iconSize: AppSizes.iconSm,
                 ),
@@ -181,7 +181,7 @@ class _Bar extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: over
-                ? const [AppColors.overTop, AppColors.overBottom]
+                ? const [AppColors.overPlanTint, AppColors.overPlanFill]
                 : const [AppColors.meterFillEnd, AppColors.primary],
           ),
         ),

@@ -267,7 +267,7 @@ class _ResultHero extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [AppColors.secondary, AppColors.chartBlue],
+                        colors: [AppColors.secondary, AppColors.mist],
                       ),
                     ),
                     child: Align(

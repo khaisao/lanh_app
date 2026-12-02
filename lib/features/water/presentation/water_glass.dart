@@ -178,7 +178,7 @@ class _GlassPainter extends CustomPainter {
           ..shader = const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppColors.waterLight, AppColors.waterDeep],
+            colors: [AppColors.waterFill, AppColors.water],
           ).createShader(Offset(0, top) & Size(w, h - top)),
       );
       if (level > .35) {
@@ -199,7 +199,7 @@ class _GlassPainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5
         ..strokeJoin = StrokeJoin.round
-        ..color = Color.lerp(AppColors.border, AppColors.waterDeep, level)!,
+        ..color = Color.lerp(AppColors.border, AppColors.waterFill, level)!,
     );
 
     // A small "+" invites the tap while the glass is empty.
@@ -219,7 +219,7 @@ class _GlassPainter extends CustomPainter {
     if (d != null && d > .15 && d < .8) {
       final p = (d - .15) / .65;
       final paint = Paint()
-        ..color = AppColors.waterLight.withValues(alpha: 1 - p);
+        ..color = AppColors.waterFill.withValues(alpha: 1 - p);
       for (final (dx, lift) in const [(-.32, 1.0), (0.0, 1.3), (.32, .9)]) {
         final x = w / 2 + dx * w * (.6 + p);
         final y = h * .03 - 10 * lift * math.sin(p * math.pi);

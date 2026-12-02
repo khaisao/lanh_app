@@ -162,13 +162,13 @@ class _SexChoice extends StatelessWidget {
           ProfileSex.female,
           'ph-gender-female-light',
           strings.profileFemale,
-          AppColors.chartPeach,
+          AppColors.accent,
         ),
         (
           ProfileSex.male,
           'ph-gender-male-light',
           strings.profileMale,
-          AppColors.chartBlue,
+          AppColors.mist,
         ),
       ])
         _SexTile(

@@ -136,14 +136,14 @@ class ProfileEnergyCard extends StatelessWidget {
                 dimension: AppSizes.avatarLarge,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: AppColors.secondary,
+                    color: AppColors.energyTint,
                     shape: BoxShape.circle,
                   ),
                   child: Center(
                     child: AppIcon.asset(
                       'ph-fire',
                       size: AppSizes.iconXl,
-                      color: AppColors.primary,
+                      color: AppColors.energy,
                     ),
                   ),
                 ),

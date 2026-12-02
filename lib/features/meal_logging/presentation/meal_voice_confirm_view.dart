@@ -117,7 +117,7 @@ class _MealVoiceConfirmViewState extends State<_MealVoiceConfirmView> {
                       const AppIcon.asset(
                         'ph-quotes-fill',
                         size: AppSizes.iconInfo,
-                        color: AppColors.chartGold,
+                        color: AppColors.primary,
                       ),
                       const SizedBox(width: AppSpacing.stepGap),
                       Flexible(

@@ -7,14 +7,46 @@ The HTML export in `C:/Users/Kirito/Desktop/export-html` is the visual source of
 - Background `#F8F3E8`, foreground `#3B2F25`, primary `#2F5D3A`, primary foreground `#FBF8F1`.
 - Secondary `#E4ECDD`, muted `#EFE8D9`, muted foreground `#6B5D4F`.
 - Card `#FFFDF7`, input `#FFFCF5`, border `#E7DDCB`.
-- Accent `#F2C4A8`, destructive `#8A4B2E`.
-- Chart colors are gold `#E0B54A`, blue `#7FA8B5`, peach `#EFB99A`, and stone `#B8A890`.
+- Accent `#F2C4A8`, border strong `#8A7D6A`, disabled `#EFE8D9` with `#8F8373` text.
+- Destructive `#A23A2E` with `#FBF8F1` foreground, only for delete and errors.
+
+### Color roles
+
+The roles were chosen in Sleek (Color System component, project `vPI4n6gJaH9`, 2 December 2026). Every meaning is an `AppTone` in `AppTones`, with three shades:
+
+- `strong` is for text and icons and is at least 4.5:1 on card.
+- `tint` is for wells, chips and banners.
+- `fill` is for bars, rings and segments and is at least 3:1 on card. Never put text on `fill`.
+
+Const contexts use the flat `AppColors` constants with the same names (`AppColors.water`, `AppColors.waterTint`, `AppColors.waterFill`).
+
+| Tone | strong / tint / fill | Use for |
+|---|---|---|
+| `success` | primary / secondary / `#5C8A5E` | healthy BMI, plan met |
+| `danger` | `#A23A2E` / `#F6DCD4` / `#C2503E` | delete, read and analysis errors |
+| `warning` | `#8A5A00` / `#FBEBC2` / `#BF7E12` | BMI out of range, off-track week |
+| `info` | `#5E4A70` / `#EAE3F0` / `#8A74A0` | help, dates, durations |
+| `protein` | `#8C3D5C` / `#F4DDE5` / `#B5668A` | protein macro |
+| `carbs` | `#3B4B86` / `#E2E6F5` / `#5863AC` | carbs macro |
+| `fat` | `#3F5220` / `#E0ECC8` / `#6E8C3C` | fat macro |
+| `energy` | `#A8560F` / `#FFF0E2` / `#CA6A1E` | kcal, burn, deficit |
+| `water` | `#2C6E84` / `#DDF0F4` / `#3D92AC` | water glasses, reminder |
+| `overPlan` | `#6E3A24` / accent / `#B98468` | eaten over the plan |
+
+Rules:
+
+- Each meaning has one color, and each color has one meaning.
+- Red means delete or error only. BMI out of range is `warning`, and eating over the plan is `overPlan`, never red.
+- `chartGold`, `chartBlue`, `chartPeach` and `chartStone` are only for multi-series charts.
+- Decorative glows use `mist` (`#7FA8B5`).
+- The live recording dot uses `recording` (`#D9372B`).
+- `AppButton` draws every disabled state with `disabled` and `disabledForeground`.
+- `AppTheme.light()` maps every `ColorScheme` role, so Material widgets never fall back to the default purple.
 - Use `AppSpacing` for gaps and padding, and `AppSizes` for control, artwork, and icon dimensions. The page width and inset follow `max-w-md` and `px-6` in the export.
 - Use `AppRadii` for corners. Goal and meal option cards share the export’s `rounded-2xl` squircle, and pill actions use `StadiumBorder`.
 - Primary actions have a 56 logical pixel minimum height and 20 logical pixels of horizontal padding. Long labels can wrap and increase the height.
 
-- The Today HTML exports use chart blue at 20% opacity for filled water indicators. Use `AppColors.waterTint` for that surface and `AppSizes.waterIndicator` and `AppSizes.energyMarkerHeight` for the dashboard indicators.
-- Today water indicators are quick-add controls: each unfilled indicator adds 250 ml and becomes chart-blue; the card displays the running total for the current session.
+- Water indicators use the `water` tone. Use `AppSizes.waterIndicator` and `AppSizes.energyMarkerHeight` for the dashboard indicators.
 
 ## Typography
 
@@ -40,7 +72,7 @@ Feature screens consume semantic roles from `AppTypography` and aliases from `Ap
 
 The package is presentation-only. Feature modules keep their own domain contracts, repositories, controllers, and route behavior. Shared UI must not import a feature package.
 
-`AppBottomBar` follows the nav in `today-no-goal.html`. The capsule is 64 dp high and up to 448 dp wide, with a 16 dp outer margin above the device safe area and an 8 dp inner inset inside the border. The 64 dp meal action rises 16 dp above the capsule and keeps that width when the four tab columns shrink. Tab presses scale the icon and label together. The active icon crossfades, and the meal action briefly scales to 95%. Reduced motion skips these transitions.
+`AppBottomBar` follows the nav in `today-no-goal.html`. The capsule is 64 dp high and up to 448 dp wide, with a 16 dp outer margin above the device safe area and an 8 dp inner inset inside the border. The 64 dp meal action rises 16 dp above the capsule and keeps that width when the four tab columns shrink. Tab and FAB icons are Phosphor assets (`ph-house`, `ph-chart-bar`, `ph-medal`, `ph-squares-four`, `ph-plus`), tinted by state. Tab presses scale the icon and label together. The active icon crossfades, and the meal action briefly scales to 95%. Reduced motion skips these transitions.
 
 ### Home kcal card
 
@@ -52,7 +84,7 @@ The package is presentation-only. Feature modules keep their own domain contract
 | Lose | within: "Còn X kcal trong kế hoạch"; at plan: "Vừa đủ kế hoạch hôm nay"; over: "Hơn kế hoạch X kcal hôm nay" |
 | Maintain | below: "Thêm A–B kcal là vào dải"; within: "Đang trong dải duy trì"; above: "Hơn dải X kcal hôm nay" |
 
-The maintain range is the target ±10 %, each end on the 50-kcal step (2.100 → 1.900–2.300). The meter is read-only: a flat `AppSizes.energyMeter` track, a `primary → meterFillEnd` fill, a flat `accent` segment for the overrun, and the range painted on the track (striped below, solid once inside) with "Dải duy trì A–B" under it. Nothing sticks out of the track, so it never reads as a slider. The fill grows over `AppMotion.todayMeter`, the number rolls with `AppRollingText`, and a plan that becomes met plays `AppShineOnce` and one medium haptic; Reduce Motion draws the final state at once. Status glyphs come from the asset set: `ph-target` (still to go), `ph-check-bold` (on plan or met, filled circle when met), `ph-info-bold` (over). The design's `ph:arrow-circle-up` and `ph:check-circle` have no exported asset, so these are the documented substitutes.
+The maintain range is the target ±10 %, each end on the 50-kcal step (2.100 → 1.900–2.300). The meter is read-only: a flat `AppSizes.energyMeter` track, a `primary → meterFillEnd` fill, a flat `overPlanFill` segment for the overrun, and the range painted on the track (striped below, solid once inside) with "Dải duy trì A–B" under it. Nothing sticks out of the track, so it never reads as a slider. The fill grows over `AppMotion.todayMeter`, the number rolls with `AppRollingText`, and a plan that becomes met plays `AppShineOnce` and one medium haptic; Reduce Motion draws the final state at once. Status glyphs come from the asset set: `ph-target` (still to go), `ph-check-bold` (on plan or met, filled circle when met), `ph-info-bold` (over). The design's `ph:arrow-circle-up` and `ph:check-circle` have no exported asset, so these are the documented substitutes.
 
 `today_loading_and_error.dart` holds Home 12 (placeholders shaped like the card and journal, breathing unless Reduce Motion) and Home 13 (calm read-error cards with "Thử lại"; the journal card also offers "Ghi bữa ăn"). Home 14: after a photo or voice save, `lastSavedMealProvider` names the meal; Home shows a glass pill above the dock and tints its row once (`AppMotion.todayHighlight`). Home 15's "Bạn nhập" chip is not built because meals are only saved from photo or voice.
 
@@ -64,7 +96,7 @@ The amount reserves the width and height of the goal amount using the same typog
 
 ### Menu
 
-Sleek "Menu · Nhắc nước tắt/bật" (project `vPI4n6gJaH9`, v11). Title `AppTypography.title`, section headings `sectionTitle` (32 dp above, 12 dp below). Tokens live in `AppMenu`: the water card gradient `chart-3/25 → card/70 → secondary/60` with two `chart-3` waves (96/64 dp) that drift in opposite directions in an 8 s seamless loop (`AppMotion.waterWaves`) and hold still under Reduce Motion or on an offstage tab, icon-well gradients with a `white/60` edge (`AppGradientIconWell`, 48 dp for water, 44 dp for rows); the water well departs from the design's translucent `chart-3` well, which blended into the waves: it is opaque (`card` → `waterLight` 25 %) with a solid card edge and `AppMenu.wellLift`, 14 dp gap, 64 dp minimum rows and `border/60` dividers. Row titles use `AppTypography.menuRowTitle` (15 pt semibold). The "Đã bật nhắc uống nước" toast is a centred stadium `AppGlassCard` with `ph-check-circle`. Behaviour: [water-reminder.md](water-reminder.md).
+Sleek "Menu · Nhắc nước tắt/bật" (project `vPI4n6gJaH9`, v11). Title `AppTypography.title`, section headings `sectionTitle` (32 dp above, 12 dp below). Tokens live in `AppMenu`: the water card gradient `waterTint/80 → card/70 → secondary/60` with two `waterFill` waves (96/64 dp) that drift in opposite directions in an 8 s seamless loop (`AppMotion.waterWaves`) and hold still under Reduce Motion or on an offstage tab, icon-well gradients with a `white/60` edge (`AppGradientIconWell`, 48 dp for water, 44 dp for rows); the water well departs from the design's translucent well, which blended into the waves: it is opaque (`card` → `waterTint`) with a solid card edge and `AppMenu.wellLift`, 14 dp gap, 64 dp minimum rows and `border/60` dividers. Row titles use `AppTypography.menuRowTitle` (15 pt semibold). The "Đã bật nhắc uống nước" toast is a centred stadium `AppGlassCard` with `ph-check-circle`. Behaviour: [water-reminder.md](water-reminder.md).
 
 ## Assets
 
@@ -113,7 +145,7 @@ Sleek source: Profile Setup Goal, Activity and Target (project `vPI4n6gJaH9`). E
 
 `AppSelectionTile` lays these out as `px-4 py-3.5`, `gap-3`: well, a `AppTypography.choiceTitle` label (14 px semibold) with an optional `caption` description, and the mark. `AppSelectionTile.custom` swaps the text column for richer content (the target plan: `font-heading text-2xl` weight over `ph-clock` weeks and `ph-calendar-blank` date at `AppSizes.iconMeta`). Lists space cards 10 dp (`AppSpacing.denseGap`). The card speaks as one checked radio; choosing presses to 0.98 without ripple or pop, and the well and mark cross-fade.
 
-`AppGlassSegmentedControl` uses the same states: a glass `rounded-full p-1` track whose chosen segment is `AppChoice.selectedFill` with the 2 dp primary outline and bold text, with optional 16 px icons per `AppSegment`. The focused `ProfileMeasureCard` outline reuses `AppChoice` too. The sex choice on the Body step is a deliberate exception kept from before the Sleek pass: transparent tiles inside one glass card that tint with their own chart colour (peach for female, blue for male) when chosen, with no hint line.
+`AppGlassSegmentedControl` uses the same states: a glass `rounded-full p-1` track whose chosen segment is `AppChoice.selectedFill` with the 2 dp primary outline and bold text, with optional 16 px icons per `AppSegment`. The focused `ProfileMeasureCard` outline reuses `AppChoice` too. The sex choice on the Body step is a deliberate exception kept from before the Sleek pass: transparent tiles inside one glass card that tint with their own colour (`accent` for female, `mist` for male) when chosen, with no hint line.
 
 The setup screens use the export gutter `AppSpacing.gutter` (20), 20 dp between sections, the 64 dp mascot tile beside a `setupHeading` title on every step, and the `AppGlass.dock` action bar with `AppShadows.dock`.
 

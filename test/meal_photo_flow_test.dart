@@ -194,9 +194,9 @@ void main() {
       final segments = find.byWidgetPredicate(
         (widget) =>
             widget is ColoredBox &&
-            (widget.color == AppColors.chartGold ||
-                widget.color == AppColors.chartPeach ||
-                widget.color == AppColors.chartBlue),
+            (widget.color == AppTones.protein.fill ||
+                widget.color == AppTones.carbs.fill ||
+                widget.color == AppTones.fat.fill),
       );
       final segmentSizes = segments
           .evaluate()

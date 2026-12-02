@@ -154,7 +154,7 @@ class TodayNoMealsCard extends StatelessWidget {
       spacing: AppSpacing.xs,
       children: [
         const AppGradientIconWell(
-          icon: 'game-icons-bowl-of-rice',
+          icon: 'ph-bowl-food',
           gradient: [AppColors.secondary, AppColors.card],
           color: AppColors.primary,
           size: AppSizes.avatar,
@@ -281,7 +281,7 @@ class TodayMealRow extends StatelessWidget {
                       ),
                       child: const Center(
                         child: AppIcon.asset(
-                          'game-icons-bowl-of-rice',
+                          'ph-bowl-food',
                           size: AppSizes.iconLg,
                           color: AppColors.primary,
                         ),

@@ -117,7 +117,7 @@ class TodayEnergyErrorCard extends StatelessWidget {
           TodayEnergyHeader(
             icon: 'ph-warning-circle-fill',
             label: strings.todayEnergy,
-            warning: true,
+            error: true,
           ),
           Text(strings.todayProfileReadError, style: AppTypography.bodySmall),
           AppButton.secondary(

@@ -273,15 +273,25 @@ final class _BmiReading {
   const _BmiReading({
     required this.bmi,
     required this.status,
-    required this.color,
+    required this.tone,
     this.note,
   });
 
   final double bmi;
   final String status;
-  final Color color;
+
+  /// Ring in [AppTone.fill], status text in [AppTone.strong]. Readings out
+  /// of the healthy range use the warning tone, never red.
+  final AppTone tone;
   final String? note;
 }
+
+/// A teen reading the growth tables cannot place yet.
+const _neutralTone = AppTone(
+  strong: AppColors.mutedForeground,
+  tint: AppColors.muted,
+  fill: AppColors.mutedForeground,
+);
 
 _BmiReading _readBmi(AppLocalizations strings, ProfileBmiInput input) {
   final bmi = bodyMassIndex(
@@ -299,27 +309,27 @@ _BmiReading _readBmi(AppLocalizations strings, ProfileBmiInput input) {
       TeenBmiStatus.underweight => _BmiReading(
         bmi: bmi,
         status: strings.profileTeenBmiStatusUnderweight,
-        color: AppColors.chartGold,
+        tone: AppTones.warning,
       ),
       TeenBmiStatus.healthy => _BmiReading(
         bmi: bmi,
         status: strings.profileTeenBmiStatusHealthy,
-        color: AppColors.primary,
+        tone: AppTones.success,
       ),
       TeenBmiStatus.overweight => _BmiReading(
         bmi: bmi,
         status: strings.profileTeenBmiStatusOverweight,
-        color: AppColors.chartGold,
+        tone: AppTones.warning,
       ),
       TeenBmiStatus.obesity => _BmiReading(
         bmi: bmi,
         status: strings.profileTeenBmiStatusObesity,
-        color: AppColors.destructive,
+        tone: AppTones.warning,
       ),
       null => _BmiReading(
         bmi: bmi,
         status: strings.profileBmiTeenHint,
-        color: AppColors.mutedForeground,
+        tone: _neutralTone,
       ),
     };
   }
@@ -328,25 +338,25 @@ _BmiReading _readBmi(AppLocalizations strings, ProfileBmiInput input) {
     AdultBmiCategory.underweight => _BmiReading(
       bmi: bmi,
       status: strings.profileBmiAdultUnderweight,
-      color: AppColors.chartGold,
+      tone: AppTones.warning,
       note: note,
     ),
     AdultBmiCategory.healthy => _BmiReading(
       bmi: bmi,
       status: strings.profileBmiAdultHealthy,
-      color: AppColors.primary,
+      tone: AppTones.success,
       note: note,
     ),
     AdultBmiCategory.overweight => _BmiReading(
       bmi: bmi,
       status: strings.profileBmiAdultOverweight,
-      color: AppColors.chartGold,
+      tone: AppTones.warning,
       note: note,
     ),
     AdultBmiCategory.obesity => _BmiReading(
       bmi: bmi,
       status: strings.profileBmiAdultObesity,
-      color: AppColors.destructive,
+      tone: AppTones.warning,
       note: note,
     ),
   };
@@ -399,7 +409,7 @@ class ProfileBmiCard extends StatelessWidget {
                   size: const Size.square(AppSizes.voiceMascot),
                   painter: _BmiRingPainter(
                     fraction: (shownBmi / _ringMaxBmi).clamp(0.0, 1.0),
-                    color: reading.color,
+                    color: reading.tone.fill,
                   ),
                 ),
                 Expanded(
@@ -428,7 +438,7 @@ class ProfileBmiCard extends StatelessWidget {
                               style: AppTypography.bodySmall.copyWith(
                                 fontWeight: FontWeight.w600,
                                 height: 20 / 14,
-                                color: AppColors.primary,
+                                color: reading.tone.strong,
                               ),
                             ),
                             if (reading.note case final note?) ...[

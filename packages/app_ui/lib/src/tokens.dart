@@ -49,39 +49,159 @@ abstract final class AppColors {
   static const accentForeground = Color(0xFF4A2E1F);
   // End of the Home kcal meter gradient (`from-primary to-[#4f8a5b]`).
   static const meterFillEnd = Color(0xFF4F8A5B);
-  static const destructive = Color(0xFF8A4B2E);
+
+  /// Delete actions and errors only: the danger strong shade.
+  static const destructive = Color(0xFFA23A2E);
+  static const destructiveForeground = Color(0xFFFBF8F1);
   static const card = Color(0xFFFFFDF7);
   static const input = Color(0xFFFFFCF5);
   static const border = Color(0xFFE7DDCB);
-  static const chartBlue = Color(0xFF7FA8B5);
-  // Water glass on the Home card (Sleek Home 01–15): fill gradient ends.
-  static const waterLight = Color(0xFF9CC4DC);
-  static const waterDeep = Color(0xFF6B9BB8);
+
+  /// Input outlines and focus edges, 3.9:1 on card.
+  static const borderStrong = Color(0xFF8A7D6A);
+  static const disabled = Color(0xFFEFE8D9);
+  static const disabledForeground = Color(0xFF8F8373);
+
+  /// The live recording dot, by platform convention; never an error.
+  static const recording = Color(0xFFD9372B);
+
+  // Legacy chart tokens (`chart-1`…`chart-5`): multi-series charts only,
+  // never a status or a meaning colour.
+  static const chartGreen = Color(0xFF2F5D3A);
   static const chartGold = Color(0xFFE0B54A);
-  // Sleek Menu water reminder: drop glyph `#3F6F7F`.
-  static const waterIcon = Color(0xFF3F6F7F);
+  static const chartBlue = Color(0xFF7FA8B5);
   static const chartPeach = Color(0xFFEFB99A);
+  static const chartStone = Color(0xFFB8A890);
+
+  /// Decorative blue-grey of the background artwork, for atmosphere glows
+  /// only; never a meaning colour.
+  static const mist = Color(0xFF7FA8B5);
   static const navSelection = Color(0xB8D9E8D5);
   static const navActionHighlight = Color(0xFF578561);
   static const navActionRim = Color(0xBB9CC09A);
-  static const modalBarrier = Color(0x403B2F25);
+
+  /// `scrim`: foreground at 45 % behind dialogs and sheets.
+  static const modalBarrier = Color(0x733B2F25);
   // MealReview glass export: `border-white/60` and `border-white/50`.
   static const glassEdge = Color(0x99FFFFFF);
   static const glassRim = Color(0x80FFFFFF);
 
-  // Meaning colors of the history and Nhìn lại screens (Sleek, 25/11):
-  // energy is orange, water blue, starch and sweets sunny yellow, protein
-  // meat red; over the plan uses the accent peach.
-  static const energy = Color(0xFFE0782F);
-  static const energyTint = Color(0xFFFDE7D7);
-  static const waterTint = Color(0xFFE3EEF5);
-  static const sunny = Color(0xFFC99412);
-  static const sunnyTint = Color(0xFFFBEFCC);
-  static const protein = Color(0xFFD9665B);
-  static const proteinTint = Color(0xFFFBE1DE);
-  // Vertical gradient of a chart bar over the plan.
-  static const overTop = Color(0xFFF4C3A3);
-  static const overBottom = Color(0xFFE9946C);
+  // Meaning tones, flat for const use; grouped in [AppTones]. Each has a
+  // strong (text, icons), Tint (wells, chips) and Fill (bars, rings) shade.
+  static const dangerTint = Color(0xFFF6DCD4);
+  static const dangerFill = Color(0xFFC2503E);
+  static const warning = Color(0xFF8A5A00);
+  static const warningTint = Color(0xFFFBEBC2);
+  static const warningFill = Color(0xFFBF7E12);
+  static const successFill = Color(0xFF5C8A5E);
+  static const info = Color(0xFF5E4A70);
+  static const infoTint = Color(0xFFEAE3F0);
+  static const infoFill = Color(0xFF8A74A0);
+  static const protein = Color(0xFF8C3D5C);
+  static const proteinTint = Color(0xFFF4DDE5);
+  static const proteinFill = Color(0xFFB5668A);
+  static const carbs = Color(0xFF3B4B86);
+  static const carbsTint = Color(0xFFE2E6F5);
+  static const carbsFill = Color(0xFF5863AC);
+  static const fat = Color(0xFF3F5220);
+  static const fatTint = Color(0xFFE0ECC8);
+  static const fatFill = Color(0xFF6E8C3C);
+  static const energy = Color(0xFFA8560F);
+  static const energyTint = Color(0xFFFFF0E2);
+  static const energyFill = Color(0xFFCA6A1E);
+  static const water = Color(0xFF2C6E84);
+  static const waterTint = Color(0xFFDDF0F4);
+  static const waterFill = Color(0xFF3D92AC);
+  static const overPlan = Color(0xFF6E3A24);
+  static const overPlanTint = accent;
+  static const overPlanFill = Color(0xFFB98468);
+}
+
+/// One meaning colour in three shades, from the Sleek "Color System" screen
+/// (02/12/2026). [strong] is for text and icons (≥ 4.5:1 on background, card
+/// and [tint]); [tint] fills wells, chips and banners; [fill] draws bars,
+/// rings and chart shapes (≥ 3:1 on card). Text never sits on [fill].
+@immutable
+final class AppTone {
+  const AppTone({required this.strong, required this.tint, required this.fill});
+
+  final Color strong;
+  final Color tint;
+  final Color fill;
+}
+
+/// Every meaning has one tone and every tone one meaning, on every screen.
+abstract final class AppTones {
+  /// Delete actions and errors only.
+  static const danger = AppTone(
+    strong: AppColors.destructive,
+    tint: AppColors.dangerTint,
+    fill: AppColors.dangerFill,
+  );
+
+  /// Near or past a limit, uncertain data, health readings outside the
+  /// healthy range (BMI included: never red).
+  static const warning = AppTone(
+    strong: AppColors.warning,
+    tint: AppColors.warningTint,
+    fill: AppColors.warningFill,
+  );
+
+  /// Saved, goal reached: the brand green, never a second green.
+  static const success = AppTone(
+    strong: AppColors.primary,
+    tint: AppColors.secondary,
+    fill: AppColors.successFill,
+  );
+
+  /// Neutral tips, notices and time (dates, weeks).
+  static const info = AppTone(
+    strong: AppColors.info,
+    tint: AppColors.infoTint,
+    fill: AppColors.infoFill,
+  );
+
+  /// Đạm.
+  static const protein = AppTone(
+    strong: AppColors.protein,
+    tint: AppColors.proteinTint,
+    fill: AppColors.proteinFill,
+  );
+
+  /// Tinh bột.
+  static const carbs = AppTone(
+    strong: AppColors.carbs,
+    tint: AppColors.carbsTint,
+    fill: AppColors.carbsFill,
+  );
+
+  /// Chất béo.
+  static const fat = AppTone(
+    strong: AppColors.fat,
+    tint: AppColors.fatTint,
+    fill: AppColors.fatFill,
+  );
+
+  /// Kcal, calories and the fire icon.
+  static const energy = AppTone(
+    strong: AppColors.energy,
+    tint: AppColors.energyTint,
+    fill: AppColors.energyFill,
+  );
+
+  /// Drinks, glasses and the day's water.
+  static const water = AppTone(
+    strong: AppColors.water,
+    tint: AppColors.waterTint,
+    fill: AppColors.waterFill,
+  );
+
+  /// A day or meal above the kcal plan; soft peach, never danger.
+  static const overPlan = AppTone(
+    strong: AppColors.overPlan,
+    tint: AppColors.overPlanTint,
+    fill: AppColors.overPlanFill,
+  );
 }
 
 /// The two states of every choice card (goal, activity, target plan, mode
@@ -160,28 +280,27 @@ abstract final class AppGlass {
   static const contrastFill = AppColors.card;
 }
 
-/// Sleek "Menu · Nhắc nước" (v11) gradients, from the theme's chart colours
-/// at the design's opacities (`chart-3` = [AppColors.chartBlue], `chart-2` =
-/// [AppColors.chartGold], `chart-4` = [AppColors.chartPeach]).
+/// Sleek "Menu · Nhắc nước" (v11) layout, coloured by meaning: the water
+/// card and its waves use [AppTones.water], goal and privacy wells the brand
+/// green family, help the [AppTones.info] tone.
 abstract final class AppMenu {
-  /// Water card: `from-chart-3/25 via-card/70 to-secondary/60`.
+  /// Water card: water tint → `card/70` → `secondary/60`.
   static const waterCard = [
-    Color(0x407FA8B5),
+    Color(0xCCDDF0F4),
     AppGlass.fill,
     Color(0x99E4ECDD),
   ];
 
-  /// Water card waves: `chart-3/25` (96 dp) and `chart-3/15` (64 dp).
-  static const waveBack = Color(0x407FA8B5);
-  static const waveFront = Color(0x267FA8B5);
+  /// Water card waves: water fill at 25 % (96 dp) and 15 % (64 dp).
+  static const waveBack = Color(0x403D92AC);
+  static const waveFront = Color(0x263D92AC);
   static const waveBackHeight = 96.0;
   static const waveFrontHeight = 64.0;
 
   /// Icon wells, `from` → `to` with a `white/60` edge.
-  /// Water well is opaque (card → `waterLight` at 25 % over card) with a
-  /// solid edge and [wellLift], so the drop stays legible over the waves;
-  /// the design's translucent `chart-3` well blended into them.
-  static const wellWater = [AppColors.card, Color(0xFFE6EFF0)];
+  /// The water well is opaque (card → water tint) with a solid edge and
+  /// [wellLift], so the drop stays legible over the waves.
+  static const wellWater = [AppColors.card, AppColors.waterTint];
   static const wellWaterEdge = AppColors.card;
   static const wellLift = [
     BoxShadow(
@@ -191,9 +310,9 @@ abstract final class AppMenu {
       offset: Offset(0, 4),
     ),
   ];
-  static const wellGoal = [Color(0x59E0B54A), AppColors.card];
-  static const wellPrivacy = [AppColors.secondary, Color(0x407FA8B5)];
-  static const wellHelp = [Color(0x59EFB99A), AppColors.card];
+  static const wellGoal = [AppColors.secondary, AppColors.card];
+  static const wellPrivacy = [AppColors.secondary, AppColors.muted];
+  static const wellHelp = [AppColors.infoTint, AppColors.card];
   static const wellEdge = Color(0x99FFFFFF);
 
   /// `size-12` water well, `size-11` row wells, `rounded-2xl`.

@@ -228,9 +228,9 @@ class _EnergySplit extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final parts = [
-      (strings.mealProtein, split.protein, AppColors.protein),
-      (strings.mealCarbohydrate, split.carbohydrate, AppColors.chartGold),
-      (strings.mealFat, split.fat, AppColors.chartPeach),
+      (strings.mealProtein, split.protein, AppTones.protein.fill),
+      (strings.mealCarbohydrate, split.carbohydrate, AppTones.carbs.fill),
+      (strings.mealFat, split.fat, AppTones.fat.fill),
     ];
     final percent = NumberFormat.percentPattern(strings.localeName);
     return Column(
@@ -334,8 +334,9 @@ class MealDeleteDialog extends StatelessWidget {
             Center(
               child: ExcludeSemantics(
                 child: DecoratedBox(
+                  // Icon well, icon and confirm button share the danger tone.
                   decoration: ShapeDecoration(
-                    gradient: AppGradients.well(AppColors.proteinTint),
+                    color: AppTones.danger.tint,
                     shape: const AppSquircleBorder(
                       radius: AppRadii.glassInner,
                       side: BorderSide(color: AppMenu.wellEdge),
@@ -343,12 +344,12 @@ class MealDeleteDialog extends StatelessWidget {
                   ),
                   child: const SizedBox.square(
                     dimension: AppSizes.choiceIcon,
-                    // No Phosphor trash asset is exported yet; the Material
-                    // outline icon matches its weight until one is.
-                    child: Icon(
-                      Icons.delete_outline_rounded,
-                      size: AppSizes.iconMd,
-                      color: AppColors.protein,
+                    child: Center(
+                      child: AppIcon.asset(
+                        'ph-trash',
+                        size: AppSizes.iconMd,
+                        color: AppColors.destructive,
+                      ),
                     ),
                   ),
                 ),
@@ -375,14 +376,15 @@ class MealDeleteDialog extends StatelessWidget {
               onPressed: () => Navigator.of(context).pop(true),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.destructive,
-                foregroundColor: AppColors.primaryForeground,
+                foregroundColor: AppColors.destructiveForeground,
                 minimumSize: const Size.fromHeight(AppSizes.action),
                 shape: const StadiumBorder(),
                 textStyle: AppTypography.cardTitle,
               ),
-              icon: const Icon(
-                Icons.delete_outline_rounded,
+              icon: const AppIcon.asset(
+                'ph-trash',
                 size: AppSizes.iconSm,
+                color: AppColors.destructiveForeground,
               ),
               label: Text(confirm),
             ),

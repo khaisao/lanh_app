@@ -335,7 +335,7 @@ class _Estimate extends StatelessWidget {
           ),
           _EstimateRow(
             key: const Key('profile-estimate-rate'),
-            tint: AppColors.chartBlue,
+            tone: AppTones.energy,
             icon: 'ph-gauge',
             label: strings.profileTargetPerWeek,
             value: estimate == null
@@ -345,7 +345,7 @@ class _Estimate extends StatelessWidget {
           ),
           _EstimateRow(
             key: const Key('profile-estimate-weeks'),
-            tint: AppColors.chartGold,
+            tone: AppTones.info,
             icon: 'ph-hourglass-medium',
             label: strings.profileTargetNeeds,
             value: estimate == null ? null : '${estimate.weeks}',
@@ -353,7 +353,7 @@ class _Estimate extends StatelessWidget {
           ),
           _EstimateRow(
             key: const Key('profile-estimate-kcal'),
-            tint: AppColors.accent,
+            tone: AppTones.energy,
             icon: 'ph-bowl-food',
             label: strings.profileTargetEatPerDay,
             value: kcal == null ? null : format.kcal(kcal),
@@ -365,19 +365,19 @@ class _Estimate extends StatelessWidget {
   }
 }
 
-/// One estimate row: `min-h-14 rounded-2xl` tinted with [tint], an icon
+/// One estimate row: `min-h-14 rounded-2xl` tinted with [tone], an icon
 /// circle, the label and the value with its unit on the right.
 class _EstimateRow extends StatelessWidget {
   const _EstimateRow({
     super.key,
-    required this.tint,
+    required this.tone,
     required this.icon,
     required this.label,
     required this.value,
     required this.unit,
   });
 
-  final Color tint;
+  final AppTone tone;
   final String icon;
   final String label;
   final String? value;
@@ -389,10 +389,10 @@ class _EstimateRow extends StatelessWidget {
     return MergeSemantics(
       child: DecoratedBox(
         decoration: ShapeDecoration(
-          color: tint.withValues(alpha: 0.15),
+          color: tone.tint,
           shape: AppSquircleBorder(
             radius: AppRadii.glassInner,
-            side: BorderSide(color: tint.withValues(alpha: 0.3)),
+            side: BorderSide(color: tone.fill.withValues(alpha: 0.3)),
           ),
         ),
         child: ConstrainedBox(
@@ -408,7 +408,7 @@ class _EstimateRow extends StatelessWidget {
                 ProfileIconCircle(
                   icon: icon,
                   background: AppColors.card.withValues(alpha: 0.8),
-                  color: AppColors.foreground,
+                  color: tone.strong,
                 ),
                 Expanded(
                   child: Text(

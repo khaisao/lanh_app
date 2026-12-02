@@ -6,18 +6,20 @@ const _navSelectionSize = Size(
 );
 const _navActionLensInset = 3.0;
 
+/// A destination drawn with a design asset icon (Phosphor, as in Sleek);
+/// selection changes its colour and the lens behind it, not the glyph.
 class AppBottomBarDestination {
   const AppBottomBarDestination({
     required this.key,
     required this.label,
     required this.icon,
-    required this.selectedIcon,
   });
 
   final Key key;
   final String label;
-  final IconData icon;
-  final IconData selectedIcon;
+
+  /// Asset name in `assets/design/icons`, e.g. `ph-house`.
+  final String icon;
 }
 
 /// Four destinations flank a raised meal action, as in the exported nav.
@@ -120,8 +122,8 @@ class AppBottomBar extends StatelessWidget {
                         onTap: onAction,
                         circle: true,
                         child: const Center(
-                          child: Icon(
-                            Icons.add_rounded,
+                          child: AppIcon.asset(
+                            'ph-plus',
                             size: AppSizes.iconXl,
                             color: AppColors.primaryForeground,
                           ),
@@ -204,10 +206,9 @@ class _NavIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final duration = AppMotion.dockIconDuration(context);
-    final icon = selected ? entry.selectedIcon : entry.icon;
-    final graphic = Icon(
-      icon,
-      key: ValueKey(icon),
+    final graphic = AppIcon.asset(
+      entry.icon,
+      key: ValueKey(selected),
       size: AppSizes.iconLg,
       color: selected ? AppColors.primary : AppColors.mutedForeground,
     );

@@ -128,11 +128,11 @@ class _AppButtonState extends State<AppButton> {
       style: ButtonStyle(
         minimumSize: const WidgetStatePropertyAll(Size(0, AppSizes.action)),
         backgroundColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.disabled)) return AppColors.disabled;
           if (widget._kind == _AppButtonKind.surface) {
             return AppColors.card.withValues(alpha: 0.6);
           }
-          if (widget._kind == _AppButtonKind.secondary ||
-              states.contains(WidgetState.disabled)) {
+          if (widget._kind == _AppButtonKind.secondary) {
             return AppColors.secondary;
           }
           // The gradient below shows through; high contrast stays solid.
@@ -141,11 +141,13 @@ class _AppButtonState extends State<AppButton> {
               : Colors.transparent;
         }),
         foregroundColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return AppColors.disabledForeground;
+          }
           if (widget._kind == _AppButtonKind.surface) {
             return AppColors.foreground;
           }
-          return widget._kind == _AppButtonKind.secondary ||
-                  states.contains(WidgetState.disabled)
+          return widget._kind == _AppButtonKind.secondary
               ? AppColors.secondaryForeground
               : AppColors.primaryForeground;
         }),

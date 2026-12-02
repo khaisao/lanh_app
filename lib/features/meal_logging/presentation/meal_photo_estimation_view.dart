@@ -237,7 +237,7 @@ class _EstimationBackground extends StatelessWidget {
                 end: Alignment.bottomCenter,
                 colors: [
                   AppColors.secondary,
-                  AppColors.chartBlue.withValues(alpha: 0.15),
+                  AppColors.mist.withValues(alpha: 0.15),
                   AppColors.background.withValues(alpha: 0),
                 ],
               ),
@@ -254,8 +254,8 @@ class _EstimationBackground extends StatelessWidget {
           right: -AppSpacing.xxl * 2,
           child: _glow(
             failed
-                ? AppColors.chartGold.withValues(alpha: 0.2)
-                : AppColors.chartBlue.withValues(alpha: 0.3),
+                ? AppTones.danger.tint
+                : AppColors.mist.withValues(alpha: 0.3),
           ),
         ),
         child,
@@ -356,7 +356,7 @@ class _EstimationHeroState extends State<_EstimationHero>
                             ? 'ph-microphone-slash'
                             : 'ph-eye-slash-bold',
                         size: AppSizes.estimationErrorIcon,
-                        color: AppColors.primaryForeground,
+                        color: AppColors.destructiveForeground,
                       ),
                     ),
                   ),

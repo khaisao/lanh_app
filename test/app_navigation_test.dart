@@ -16,7 +16,7 @@ import 'package:lanh_app/features/meal_logging/meal_logging.dart'
 import 'package:lanh_app/features/onboarding/onboarding_providers.dart';
 import 'package:lanh_app/features/profile_setup/profile_setup_providers.dart';
 import 'package:material_ui/material_ui.dart'
-    show DatePickerDialog, FilledButton, Icon, MaterialLocalizations, Slider;
+    show DatePickerDialog, FilledButton, MaterialLocalizations, Slider;
 
 import 'support/test_goal_repository.dart';
 import 'support/test_meal_log_repository.dart';
@@ -215,7 +215,10 @@ void main() {
         );
         expect(bounds.width, greaterThanOrEqualTo(48));
         expect(bounds.overlaps(action), isFalse);
-        final icon = find.descendant(of: target, matching: find.byType(Icon));
+        final icon = find.descendant(
+          of: target,
+          matching: find.byType(AppIcon),
+        );
         final center = tester.getCenter(icon);
         expect(center.dx, closeTo(bounds.center.dx, 0.01));
         iconY ??= center.dy;
